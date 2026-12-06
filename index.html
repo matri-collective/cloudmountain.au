@@ -113,6 +113,9 @@
   .intro label.r{display:inline-flex;align-items:center;gap:8px;margin:6px 18px 0 0;color:var(--ink)}
   .intro input[type=radio]{accent-color:#d4ad55}
   .intro .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .intro .hint{color:rgba(201,192,173,.7);font-size:13px}
+  .intro .kw{margin-top:18px;color:var(--gold);font-size:14.5px}
+  .intro input::placeholder{color:rgba(241,236,224,.35)}
   .intro .fine{font-size:13px;text-align:center;margin-top:8px}
   .intro-thanks{margin-top:30px;padding:30px;text-align:center;border:1px solid var(--gold);border-radius:4px;background:rgba(212,173,85,.10)}
   @media (max-width:820px){ .intro .two{grid-template-columns:1fr;gap:0} .intro{padding:20px} }
@@ -356,9 +359,10 @@
         <label>Phone, with country code<input type="tel" name="q5_q5_phone3[full]" required autocomplete="tel"></label>
       </div>
       <label>Country and city where you live now<input name="q6_q6_textbox4" required></label>
-      <label>Your work: what you do and how you earn your living, including any online work<textarea name="q7_q7_textarea5" rows="3" required></textarea></label>
-      <label>Your practice: your path in yoga and Sanatana Dharma, and for how long<textarea name="q8_q8_textarea6" rows="3" required></textarea></label>
-      <label>What you would bring to the smart village: skills, trades, teaching<textarea name="q9_q9_textarea7" rows="3" required></textarea></label>
+      <p class="kw">Short answers only: a few keywords, separated by commas. No essays.</p>
+      <label>Your work <span class="hint">(keywords, comma separated)</span><input name="q7_q7_textarea5" maxlength="120" required placeholder="e.g. software developer, online, 15 years"></label>
+      <label>Your practice <span class="hint">(keywords, comma separated)</span><input name="q8_q8_textarea6" maxlength="120" required placeholder="e.g. hatha yoga, meditation, 20 years"></label>
+      <label>What you would bring <span class="hint">(keywords, comma separated)</span><input name="q9_q9_textarea7" maxlength="120" required placeholder="e.g. teaching, cooking, mechanics"></label>
       <fieldset><legend>How soon could you come?</legend>
         <label class="r"><input type="radio" name="q10_q10_radio8" value="Now" required> Now</label>
         <label class="r"><input type="radio" name="q10_q10_radio8" value="Within 3 months"> Within 3 months</label>
@@ -369,8 +373,8 @@
         <label class="r"><input type="radio" name="q11_q11_radio9" value="Yes, I am ready" required> Yes, I am ready</label>
         <label class="r"><input type="radio" name="q11_q11_radio9" value="I need to know more first"> I need to know more first</label>
       </fieldset>
-      <label>Do you come with family or children?<input name="q12_q12_textbox10"></label>
-      <label>Why Cloud Mountain, and why now?<textarea name="q13_q13_textarea11" rows="3" required></textarea></label>
+      <label>Do you come with family or children? <span class="hint">(e.g. partner, 2 children)</span><input name="q12_q12_textbox10" maxlength="80"></label>
+      <label>Why Cloud Mountain, and why now? <span class="hint">(one line)</span><input name="q13_q13_textarea11" maxlength="160" required></label>
       <p style="text-align:center"><button type="submit" class="btn">Send my introduction</button></p>
       <p class="mute fine">Your introduction goes to Cloud Mountain and nowhere else.</p>
     </form>
