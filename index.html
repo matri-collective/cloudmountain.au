@@ -64,7 +64,8 @@
   .rules li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
   .rules li:last-child{border:0}
 
-  .steps{list-style:none;counter-reset:s;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+  .steps{list-style:none;counter-reset:s;margin-top:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+  @media (max-width:820px){ .steps{grid-template-columns:1fr} .steps li:not(:last-child)::after{content:'\2193';right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)} }
   .steps li{counter-increment:s;padding:18px 16px;background:rgba(255,255,255,.04);border-radius:3px;font-size:15.5px}
   .steps li{position:relative;text-align:center}
   .steps li:not(:last-child)::after{content:'\2192';position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--gold)}
