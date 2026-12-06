@@ -38,6 +38,7 @@
   nav ul{list-style:none;display:flex;gap:26px}
   nav a{color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.06em}
   nav ul a:hover{color:var(--gold)}
+  nav ul a.on{color:#f2c94c;border-bottom:1px solid #f2c94c;padding-bottom:3px}
   #menuBtn{display:none;background:none;border:0;color:var(--ink);font-size:22px;cursor:pointer}
 
   section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 6vw 70px}
@@ -208,6 +209,12 @@
       <div class="card"><h3>The first peoples</h3><p>We live on Country with respect for its Traditional Custodians, and seek to learn from the oldest continuous culture of this land.</p></div>
     </div>
     <p style="margin-top:26px">The teaching is carried by us: the gatherings, the yoga practices and the education are led by our senior teachers and residents.</p>
+    <div class="saint">
+      <h3>Classical yoga, not a sect</h3>
+      <p>We practise classical yoga as the ancient sages (rishis) who lived in the forest, and the yogis after them, handed it down: undiluted, without a guru to worship, and without turning thousands into disciples. We protect the knowledge; we do not recruit followers. It comes to us through the Saraswati lineage.</p>
+      <p>Our teaching follows <a href="https://ecology.yoga/the-spine-listen/" style="color:var(--gold)">The Spine</a>, the map of the discipline. Our educators hold to the code of the Patanjali Fellowship, built on the five ethical restraints (yama) of Patanjali's Yoga Sutra.</p>
+      <p class="hhh">How you can tell: no living guru is worshipped · nobody is asked to give up family, money or friends · every rule is written and published · decisions are made by vote · nobody is held: you are free to leave.</p>
+    </div>
     <div class="saint quiet">
       <h3>A sadhu among us</h3>
       <p>As in every ashram (spiritual community) and temple of the tradition, a sadhu, a holy man who has renounced worldly life, lives here quietly, unbothered. Babaji keeps silence and speaks little: he cleans, washes, cooks, roams, and is simply himself. He comes from the High Himalayas, from a saintly lineage of the Udasin Akhara revered by the pilgrims of Badrinath. He kept twelve years of silence from the age of fifteen, then spent fifteen years in a cave, tending the sacred fire.</p>
@@ -276,7 +283,8 @@
       <h3>A horizontal smart village</h3>
       <p>Cloud Mountain has no pyramid. Decisions are made collectively, by vote. Wisdom and skills are shared and accumulated, and the smart village grows in abundance together.</p>
     </div>
-    <h3 style="margin-top:28px">Opening outward: our plans</h3>
+    <h3 style="margin-top:28px">Opening outward: what we are building</h3>
+    <p class="mute">All of it is a given. When the right people come together with focus and direction, God provides.</p>
     <div class="grid">
       <div class="card"><h3>A school</h3><p>For the smart village children and the families around us.</p></div>
       <div class="card"><h3>A small shop and exchange</h3><p>A place where anyone from the nearby towns and farms can bring their produce to swap or to sell, alongside everyday staples. Real life, simply run.</p></div>
@@ -415,6 +423,12 @@
   var fm=document.getElementById('introForm'), sink=document.getElementById('jfSink'), sent=false;
   fm.addEventListener('submit',function(){ sent=true; fm.querySelector('button').textContent='Sending…'; });
   sink.addEventListener('load',function(){ if(!sent) return; fm.hidden=true; var t=document.getElementById('introThanks'); t.hidden=false; t.scrollIntoView({block:'center'}); });
+  // the menu item of the section being read is lit in yellow
+  var map={tradition:'tradition',land:'land',gondwana:'land',life:'life',calling:'calling',stay:'stay',begin:'begin'};
+  var links={}; document.querySelectorAll('#menu a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting) return;
+      var k=map[e.target.id]; Object.keys(links).forEach(function(h){links[h].classList.toggle('on',h===k);}); });},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section').forEach(function(sec){io.observe(sec);});
   var m=document.getElementById('menu');
   document.getElementById('menuBtn').addEventListener('click',function(){ m.classList.toggle('open'); });
   m.addEventListener('click',function(e){ if(e.target.tagName==='A') m.classList.remove('open'); });
