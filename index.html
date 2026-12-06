@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/brand/fav-180.png">
-<meta name="theme-color" content="#1c1b1a">
+<meta name="theme-color" content="#17140f">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cloudmountain.au/">
 <meta property="og:title" content="Cloud Mountain Retreat">
@@ -19,10 +19,10 @@
 <meta property="og:image:height" content="675">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  :root{--ink:#f1ece0;--mute:#c9c0ad;--gold:#d4ad55;--glass:rgba(22,21,20,.52);--line:rgba(212,173,85,.28)}
+  :root{--ink:#F4F0E6;--mute:#cdc6b9;--gold:#E5B400;--red:#c80909;--glass:rgba(23,20,15,.52);--line:rgba(229,180,0,.28)}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:#1c1b1a;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+  body{background:#17140f;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
 
   /* the film: fixed at the bottom layer behind everything */
   #film{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-2}
@@ -38,7 +38,7 @@
   nav ul{list-style:none;display:flex;gap:26px}
   nav a{color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.06em}
   nav ul a:hover{color:var(--gold)}
-  nav ul a.on{color:#f2c94c;border-bottom:1px solid #f2c94c;padding-bottom:3px}
+  nav ul a.on{color:var(--gold);border-bottom:2px solid var(--red);padding-bottom:3px}
   #menuBtn{display:none;background:none;border:0;color:var(--ink);font-size:22px;cursor:pointer}
 
   section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 6vw 70px}
@@ -53,7 +53,7 @@
   .mute{color:var(--mute)}
   .btn{display:inline-block;margin-top:30px;padding:13px 28px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;
        letter-spacing:.12em;text-transform:uppercase;font-size:13px;border-radius:3px;background:rgba(0,0,0,.15)}
-  .btn:hover{background:var(--gold);color:#1c1b1a}
+  .btn:hover{background:var(--gold);color:#17140f}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:28px}
   .card{padding:22px 22px 20px;border-top:2px solid var(--gold);background:rgba(255,255,255,.04);border-radius:3px}
@@ -93,13 +93,13 @@
          background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.25),0 0 0 5px var(--c)}
   .med b{display:block;font-weight:400;font-size:16px}
   .med span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-  .med.core{background:rgba(212,173,85,.12);outline:1px solid var(--gold)}
+  .med.core{background:rgba(229,180,0,.12);outline:1px solid var(--gold)}
   .med.core b{color:var(--gold)}
   @media (max-width:820px){ .sci{grid-template-columns:repeat(2,1fr)} .med.core{grid-column:1/-1} }
 
-  .saint{margin-top:26px;padding:26px 28px;border-left:3px solid var(--gold);background:rgba(212,173,85,.10);border-radius:3px}
+  .saint{margin-top:26px;padding:26px 28px;border-left:3px solid var(--gold);background:rgba(229,180,0,.10);border-radius:3px}
   .saint h3{font-size:22px;margin-bottom:10px}
-  .saint.quiet{background:rgba(255,255,255,.04);border-left-color:rgba(212,173,85,.6)}
+  .saint.quiet{background:rgba(255,255,255,.04);border-left-color:rgba(229,180,0,.6)}
   .saint .hhh{margin-top:14px;color:var(--gold);letter-spacing:.08em}
 
   .intro{margin-top:30px;padding:28px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:4px}
@@ -112,13 +112,13 @@
   .intro fieldset{border:0;margin-top:18px}
   .intro legend{font-size:14.5px;color:var(--mute);margin-bottom:4px}
   .intro label.r{display:inline-flex;align-items:center;gap:8px;margin:6px 18px 0 0;color:var(--ink)}
-  .intro input[type=radio]{accent-color:#d4ad55}
+  .intro input[type=radio]{accent-color:#E5B400}
   .intro .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .intro .hint{color:rgba(201,192,173,.7);font-size:13px}
   .intro .kw{margin-top:18px;color:var(--gold);font-size:14.5px}
   .intro input::placeholder{color:rgba(241,236,224,.35)}
   .intro .fine{font-size:13px;text-align:center;margin-top:8px}
-  .intro-thanks{margin-top:30px;padding:30px;text-align:center;border:1px solid var(--gold);border-radius:4px;background:rgba(212,173,85,.10)}
+  .intro-thanks{margin-top:30px;padding:30px;text-align:center;border:1px solid var(--gold);border-radius:4px;background:rgba(229,180,0,.10)}
   @media (max-width:820px){ .intro .two{grid-template-columns:1fr;gap:0} .intro{padding:20px} }
 
   footer{padding:40px 6vw 90px;text-align:center;font-size:12.5px;color:var(--mute)}
