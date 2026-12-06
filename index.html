@@ -5,25 +5,236 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Cloud Mountain</title>
-<meta name="description" content="A yoga village forming in the mountains of New South Wales, with a living teaching at its centre.">
+<meta name="description" content="Cloud Mountain: a village of Sanatana Dharma in the mountains of New South Wales, living the tradition whole, with the land and its first peoples.">
 <style>
-  :root{--bg:#1c1b1a;--ink:#ece6d8;--mute:#a39a88;--gold:#c9a24a}
-  *{box-sizing:border-box;margin:0}
-  body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;
-       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8vh 6vw;text-align:center}
-  main{max-width:640px}
-  h1{font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(28px,5vw,44px);color:var(--gold)}
-  p.lead{margin-top:22px;font-size:clamp(18px,2.4vw,22px);line-height:1.55}
-  p.seed{margin-top:34px;color:var(--mute);font-size:15px;letter-spacing:.06em}
-  footer{margin-top:60px;color:var(--mute);font-size:12px;line-height:1.6}
+  :root{--ink:#f1ece0;--mute:#c9c0ad;--gold:#d4ad55;--glass:rgba(22,21,20,.52);--line:rgba(212,173,85,.28)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#1c1b1a;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+
+  /* the film: fixed at the bottom layer behind everything */
+  #film{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-2}
+  .veil{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,19,18,.30),rgba(20,19,18,.48))}
+
+  /* frosted glass */
+  .glass{background:var(--glass);backdrop-filter:blur(16px) saturate(110%);-webkit-backdrop-filter:blur(16px) saturate(110%);
+         border:1px solid var(--line);border-radius:6px}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 4vw;border-radius:0;border-width:0 0 1px 0}
+  nav .mark{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:14px;text-decoration:none}
+  nav ul{list-style:none;display:flex;gap:26px}
+  nav a{color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.06em}
+  nav ul a:hover{color:var(--gold)}
+  #menuBtn{display:none;background:none;border:0;color:var(--ink);font-size:22px;cursor:pointer}
+
+  section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 6vw 70px}
+  .panel{max-width:860px;width:100%;padding:48px 52px}
+  .panel.narrow{max-width:680px}
+  .kicker{color:var(--gold);font-size:12px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-weight:400;font-size:clamp(38px,6vw,64px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);line-height:1.15}
+  h2{font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin-bottom:18px}
+  h3{font-weight:400;font-size:19px;color:var(--gold);margin-bottom:6px}
+  p+p{margin-top:14px}
+  .lead{font-size:clamp(19px,2.3vw,23px);line-height:1.55;margin-top:22px}
+  .mute{color:var(--mute)}
+  .btn{display:inline-block;margin-top:30px;padding:13px 28px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;
+       letter-spacing:.12em;text-transform:uppercase;font-size:13px;border-radius:3px;background:rgba(0,0,0,.15)}
+  .btn:hover{background:var(--gold);color:#1c1b1a}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:28px}
+  .card{padding:22px 22px 20px;border-top:2px solid var(--gold);background:rgba(255,255,255,.04);border-radius:3px}
+  .card p{font-size:15.5px;color:var(--mute)}
+  .card b{color:var(--ink);font-weight:400}
+
+  .day{list-style:none;margin-top:26px;border-left:1px solid var(--line)}
+  .day li{position:relative;padding:0 0 16px 26px}
+  .day li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+  .day .t{color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase;display:block}
+
+  .rules{list-style:none;margin-top:22px}
+  .rules li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rules li:last-child{border:0}
+
+  .steps{list-style:none;counter-reset:s;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+  .steps li{counter-increment:s;padding:18px 16px;background:rgba(255,255,255,.04);border-radius:3px;font-size:15.5px}
+  .steps li::before{content:counter(s);display:block;color:var(--gold);font-size:26px;margin-bottom:4px}
+
+  footer{padding:40px 6vw 90px;text-align:center;font-size:12.5px;color:var(--mute)}
+  footer .glass{display:inline-block;padding:16px 26px}
+
+  /* the forest sound */
+  #sound{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;align-items:center;gap:10px;padding:11px 18px;
+         color:var(--ink);font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;border-radius:30px}
+  #sound .dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+  #sound.on .dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  @media (max-width:820px){
+    nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(22,21,20,.92);padding:8px 0}
+    nav ul.open{display:flex}
+    nav ul a{display:block;padding:12px 6vw}
+    #menuBtn{display:block}
+    .panel{padding:32px 24px}
+    body{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
+
+<video id="film" autoplay muted loop playsinline preload="auto" poster="assets/poster.jpg">
+  <source src="assets/film.mp4" type="video/mp4">
+</video>
+<div class="veil"></div>
+
+<nav class="glass">
+  <a class="mark" href="#top">Cloud Mountain</a>
+  <button id="menuBtn" aria-label="Menu">&#9776;</button>
+  <ul id="menu">
+    <li><a href="#tradition">The Tradition</a></li>
+    <li><a href="#land">The Land</a></li>
+    <li><a href="#life">Life Here</a></li>
+    <li><a href="#calling">Who We're Calling</a></li>
+    <li><a href="#stay">Study &amp; Stay</a></li>
+    <li><a href="#begin">Begin</a></li>
+  </ul>
+</nav>
+
 <main>
-  <h1>Cloud Mountain</h1>
-  <p class="lead">A yoga village forming in the mountains of New South Wales,<br>with a living teaching at its centre.</p>
-  <p class="seed">We are at the seed. The founding circle is gathering.</p>
-  <footer>Cloud Mountain Retreat is a business name of Cloud Mountain Holdings Pty Ltd · ACN 704 724 201</footer>
+
+<section id="top">
+  <div class="panel narrow glass" style="text-align:center">
+    <h1>Cloud Mountain</h1>
+    <p class="lead">A village of Sanatana Dharma in the mountains of New South Wales, living the tradition whole, with the land and its first peoples.</p>
+    <a class="btn" href="#begin">Begin a conversation</a>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="panel glass">
+    <p class="kicker">What holds a village together</p>
+    <h2>A village forms around a tradition, not around a piece of land.</h2>
+    <p class="mute">Communities that last have always had something at their centre larger than any one person: a living tradition, its teachers, and a shared way of life. Cloud Mountain is built that way from the first day.</p>
+    <div class="grid">
+      <div class="card"><h3>A living tradition</h3><p>Sanatana Dharma, whole and unbroken, practised every day. Teachers from living lineages come to it; it does not depend on one person.</p></div>
+      <div class="card"><h3>Clear ethics</h3><p>Vegetarian, alcohol- and drug-free, child-safe, and everyone gives service. The rules are written down and the same for all.</p></div>
+      <div class="card"><h3>People who stand on their own feet</h3><p>Residents carry their own work, much of it online, and give their time to the village.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tradition">
+  <div class="panel glass">
+    <p class="kicker">1 · The Tradition</p>
+    <h2>Sanatana Dharma as a way of life</h2>
+    <p>Cloud Mountain is founded in Sanatana Dharma, the Hindu tradition, alive and intact from beginning to end, not diluted and not reduced to a technique. It is lived in the day, in the work and in the year, not only studied.</p>
+    <div class="grid">
+      <div class="card"><h3>The daily rhythm</h3><p>Dawn practice, puja, and evening satsang. A day that begins and ends together.</p></div>
+      <div class="card"><h3>The festival year</h3><p>The great festivals kept in full, with the whole village and its guests.</p></div>
+      <div class="card"><h3>Seva</h3><p>The work roster is service. Kitchen, garden, herd and building are offered, not merely done.</p></div>
+      <div class="card"><h3>The sacred cow</h3><p>The herd is cared for as gau seva. The cows are members of the village, not livestock.</p></div>
+      <div class="card"><h3>Ethics as dharma</h3><p>Vegetarian living is ahimsa. Sobriety keeps the mind clear and sattvic. The rules are the practice.</p></div>
+      <div class="card"><h3>The first peoples</h3><p>We live on Country with respect for its Traditional Custodians, and seek to learn from the oldest continuous culture of this land.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="land">
+  <div class="panel glass">
+    <p class="kicker">2 · The Land</p>
+    <h2>Mountain, forest, water and sky</h2>
+    <p>High country above the clouds: green valleys, old forest and clear river water. The film behind these words, and its sound, are of the place itself.</p>
+    <div class="grid">
+      <div class="card"><h3>The farm</h3><p>The herd, orchards and kitchen gardens that feed the village.</p></div>
+      <div class="card"><h3>Off the grid</h3><p>Sun for power and rain for water. Living lightly is a daily practice.</p></div>
+      <div class="card"><h3>How we build</h3><p>Simple sheds first, then clay and natural houses, built by hand and together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="panel glass">
+    <p class="kicker">3 · Life Here</p>
+    <h2>A day at Cloud Mountain</h2>
+    <ul class="day">
+      <li><span class="t">Dawn</span>Practice and puja together.</li>
+      <li><span class="t">Morning</span>A shared vegetarian breakfast from the one outdoor kitchen, then seva on the roster.</li>
+      <li><span class="t">Day</span>Time for your own work and business, the garden, the herd, the children, study.</li>
+      <li><span class="t">Evening</span>The shared meal and satsang.</li>
+    </ul>
+    <h3 style="margin-top:28px">The house rules</h3>
+    <ul class="rules">
+      <li>Vegetarian, alcohol-free and drug-free, for residents and guests alike.</li>
+      <li>Everyone gives service on the roster.</li>
+      <li>Child safety: every adult resident holds a Working With Children Check, and children are never with fewer than four adults.</li>
+      <li>Families and many cultures are welcome. The tradition is the common ground.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="calling">
+  <div class="panel glass">
+    <p class="kicker">4 · Who We're Calling</p>
+    <h2>Is this for you?</h2>
+    <p class="mute">Cloud Mountain is small and deliberate: about twenty households, chosen with care.</p>
+    <div class="grid">
+      <div class="card"><h3>Senior yoga teachers and educators</h3><p><b>You bring</b> years of practice and teaching. <b>You find</b> a place where the tradition is lived whole.</p></div>
+      <div class="card"><h3>Ayurveda and Chinese medicine practitioners</h3><p><b>You bring</b> your own practice, often online. <b>You find</b> a healing setting and a village that values it.</p></div>
+      <div class="card"><h3>Software and online business people</h3><p><b>You bring</b> work that travels with you. <b>You find</b> a daily rhythm that gives it meaning.</p></div>
+      <div class="card"><h3>Builders</h3><p><b>You bring</b> clay, straw bale and permaculture skills. <b>You find</b> a village to build from the ground up.</p></div>
+      <div class="card"><h3>Keepers of the cows</h3><p><b>You bring</b> care for animals. <b>You find</b> gau seva at the heart of the farm.</p></div>
+      <div class="card"><h3>Families</h3><p><b>You bring</b> children to raise in dharma. <b>You find</b> a safe, many-handed village.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stay">
+  <div class="panel narrow glass">
+    <p class="kicker">5 · Study &amp; Stay</p>
+    <h2>Come without moving in</h2>
+    <p>Retreats and courses with visiting teachers, run with the Eco-Yoga Institute. Volunteers and work-exchange guests who join the daily rhythm and the seva for a season.</p>
+    <p class="mute">The first season is planned for 2027.</p>
+  </div>
+</section>
+
+<section id="begin">
+  <div class="panel glass">
+    <p class="kicker">6 · Begin</p>
+    <h2>We are at the seed</h2>
+    <p>The company is formed and the founding circle is gathering. Nobody joins from a web page: the way in is a conversation.</p>
+    <ol class="steps">
+      <li>Introduce yourself</li>
+      <li>A call</li>
+      <li>A visit</li>
+      <li>A season with us</li>
+      <li>An invitation</li>
+    </ol>
+    <p class="mute" style="margin-top:24px">Introductions open in the new year. Until then, Cloud Mountain is reached through someone who already knows us.</p>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <div class="glass">Cloud Mountain Retreat is a business name of Cloud Mountain Holdings Pty Ltd · ACN 704 724 201</div>
+</footer>
+
+<button id="sound" class="glass" aria-pressed="false"><span class="dot"></span><span id="soundLabel">Hear the forest</span></button>
+
+<script>
+  var v=document.getElementById('film');
+  // a lighter film on small screens
+  if(window.matchMedia('(max-width:820px)').matches){ v.querySelector('source').src='assets/film-720.mp4'; v.load(); }
+  // the film's own sound (the forest, recorded at the place): browsers only allow it after a click
+  var b=document.getElementById('sound'), l=document.getElementById('soundLabel');
+  b.addEventListener('click',function(){
+    v.muted=!v.muted; if(!v.muted){ v.volume=.7; v.play(); }
+    b.classList.toggle('on',!v.muted); b.setAttribute('aria-pressed',String(!v.muted));
+    l.textContent=v.muted?'Hear the forest':'Forest sound on';
+  });
+  var m=document.getElementById('menu');
+  document.getElementById('menuBtn').addEventListener('click',function(){ m.classList.toggle('open'); });
+  m.addEventListener('click',function(e){ if(e.target.tagName==='A') m.classList.remove('open'); });
+</script>
 </body>
 </html>
