@@ -193,17 +193,17 @@
     <p class="kicker">The Land</p>
     <h2>We are found by the land.</h2>
     <p class="lead" style="margin:0 0 16px;color:var(--gold)">She is welcoming us. She is waiting for us. We cannot wait.</p>
-    <p>High country above the clouds: a valley of nearly a thousand acres, rainforest and timber on the ranges, green pasture below, ten dams, and endless streams of pristine creek water. The film behind these words, and its sound, are of the place itself.</p>
+    <p>High country above the clouds: a valley of nearly a thousand acres, ancient Gondwana rainforest and timber on the ranges, green pasture below, ten dams, and endless streams of pristine creek water. The film behind these words, and its sound, are of the place itself.</p>
     <div class="facts">
-      <div class="fact"><b>~1,000</b><span>acres of valley, forest and creek</span></div>
+      <div class="fact"><b>~1,000</b><span>acres of valley, rainforest and creek</span></div>
       <div class="fact"><b>10</b><span>dams</span></div>
       <div class="fact"><b>~1,100 mm</b><span>of rain a year</span></div>
       <div class="fact"><b>High 20s</b><span>summer days, °C</span></div>
       <div class="fact"><b>~18 °C</b><span>mild, sunny winter days</span></div>
     </div>
     <div class="grid">
-      <div class="card"><h3>Rainforest</h3><p>Old rainforest on the ranges, cloud on the mountain in the mornings.</p></div>
-      <div class="card"><h3>Living water</h3><p>Endless streams of crystal-clear creek water running down from the forest, pristine and drinkable. Ten dams hold the rest.</p></div>
+      <div class="card"><h3>Gondwana rainforest</h3><p>Rainforest millions of years old, a living remnant of Gondwana, with cloud on the mountain in the mornings.</p></div>
+      <div class="card"><h3>Living water</h3><p>Endless streams of crystal-clear creek water running down from the rainforest, pristine and drinkable. Ten dams hold the rest.</p></div>
       <div class="card"><h3>Secluded, not isolated</h3><p>Deep in the mountains, under a dark sky, yet within easy reach of the coast and the ocean.</p></div>
       <div class="card"><h3>Gentle country</h3><p>No crocodiles, no desert, no extremes: mild winters and warm summers, rain through the year.</p></div>
       <div class="card"><h3>The farm</h3><p>A Sahiwal stud: gentle Indian A2 milking cows, rare in Australia, kept for milk and never for meat. Horses, orchards and kitchen gardens.</p></div>
@@ -322,7 +322,7 @@
   <div class="glass">Cloud Mountain Retreat is a business name of Cloud Mountain Holdings Pty Ltd · ACN 704 724 201</div>
 </footer>
 
-<button id="sound" class="glass" aria-pressed="false"><span class="dot"></span><span id="soundLabel">Hear the forest</span></button>
+<button id="sound" class="glass" aria-pressed="false"><span class="dot"></span><span id="soundLabel">Hear the rainforest</span></button>
 
 <script>
   var v=document.getElementById('film');
@@ -333,7 +333,7 @@
   b.addEventListener('click',function(){
     v.muted=!v.muted; if(!v.muted){ v.volume=.7; v.play(); }
     b.classList.toggle('on',!v.muted); b.setAttribute('aria-pressed',String(!v.muted));
-    l.textContent=v.muted?'Hear the forest':'Forest sound on';
+    l.textContent=v.muted?'Hear the rainforest':'Rainforest sound on';
   });
   var m=document.getElementById('menu');
   document.getElementById('menuBtn').addEventListener('click',function(){ m.classList.toggle('open'); });
