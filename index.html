@@ -68,11 +68,19 @@
   .steps li{counter-increment:s;padding:18px 16px;background:rgba(255,255,255,.04);border-radius:3px;font-size:15.5px}
   .steps li::before{content:counter(s);display:block;color:var(--gold);font-size:26px;margin-bottom:4px}
 
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0 6px}
+  .fact{text-align:center;padding:18px 10px;background:rgba(255,255,255,.04);border-radius:3px}
+  .fact b{display:block;color:var(--gold);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.2}
+  .fact span{font-size:13.5px;color:var(--mute)}
+  .gond{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .gond li{padding:6px 14px;border:1px solid var(--line);border-radius:20px;font-size:14px}
+  .gond li.here{border-color:var(--gold);color:var(--gold)}
+
   footer{padding:40px 6vw 90px;text-align:center;font-size:12.5px;color:var(--mute)}
   footer .glass{display:inline-block;padding:16px 26px}
 
   /* the forest sound */
-  #sound{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;align-items:center;gap:10px;padding:11px 18px;
+  #sound{position:fixed;right:22px;top:78px;z-index:20;display:flex;align-items:center;gap:10px;padding:11px 18px;
          color:var(--ink);font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;border-radius:30px}
   #sound .dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}
   #sound.on .dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
@@ -151,12 +159,34 @@
   <div class="panel glass">
     <p class="kicker">2 · The Land</p>
     <h2>Mountain, forest, water and sky</h2>
-    <p>High country above the clouds: green valleys, old forest and clear river water. The film behind these words, and its sound, are of the place itself.</p>
+    <p>High country above the clouds: a valley of nearly a thousand acres, rainforest on the ranges, green pasture below, and crystal-clear creeks. The film behind these words, and its sound, are of the place itself.</p>
+    <div class="facts">
+      <div class="fact"><b>~1,000</b><span>acres of valley, forest and creek</span></div>
+      <div class="fact"><b>~1,100 mm</b><span>of rain a year</span></div>
+      <div class="fact"><b>High 20s</b><span>summer days, °C</span></div>
+      <div class="fact"><b>~18 °C</b><span>mild, sunny winter days</span></div>
+    </div>
     <div class="grid">
+      <div class="card"><h3>Rainforest</h3><p>Old rainforest on the ranges, cloud on the mountain in the mornings.</p></div>
+      <div class="card"><h3>Living water</h3><p>Crystal-clear creeks running down from the forest, clean enough to drink.</p></div>
+      <div class="card"><h3>Gentle country</h3><p>No crocodiles, no desert, no extremes: mild winters and warm summers, rain through the year.</p></div>
       <div class="card"><h3>The farm</h3><p>The herd, orchards and kitchen gardens that feed the village.</p></div>
       <div class="card"><h3>Off the grid</h3><p>Sun for power and rain for water. Living lightly is a daily practice.</p></div>
       <div class="card"><h3>How we build</h3><p>Simple sheds first, then clay and natural houses, built by hand and together.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="gondwana">
+  <div class="panel narrow glass">
+    <p class="kicker">The heart of Gondwana</p>
+    <h2>Once, the southern lands were one</h2>
+    <p>Long before the continents drifted apart, they lay together in a single great land, Gondwana:</p>
+    <ul class="gond">
+      <li>Antarctica</li><li>India</li><li class="here">Australia</li><li>New Zealand</li><li>Africa</li><li>South America</li>
+    </ul>
+    <p style="margin-top:18px">Its name comes from India itself: the land of the Gond people. And its rainforests still live in these ranges, kept as the Gondwana Rainforests of Australia, a World Heritage Area.</p>
+    <p class="mute">India and Australia were once one ground. At Cloud Mountain, the oldest living tradition returns to the land it was joined to.</p>
   </div>
 </section>
 
