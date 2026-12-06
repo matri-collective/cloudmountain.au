@@ -76,6 +76,16 @@
   .gond li{padding:6px 14px;border:1px solid var(--line);border-radius:20px;font-size:14px}
   .gond li.here{border-color:var(--gold);color:var(--gold)}
 
+  .sci{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+  .med{text-align:center;padding:20px 8px 16px;border-radius:3px;background:rgba(255,255,255,.04)}
+  .med i{display:block;width:62px;height:62px;margin:0 auto 10px;border-radius:50%;
+         background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.25),0 0 0 5px var(--c)}
+  .med b{display:block;font-weight:400;font-size:16px}
+  .med span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  .med.core{background:rgba(212,173,85,.12);outline:1px solid var(--gold)}
+  .med.core b{color:var(--gold)}
+  @media (max-width:820px){ .sci{grid-template-columns:repeat(2,1fr)} .med.core{grid-column:1/-1} }
+
   footer{padding:40px 6vw 90px;text-align:center;font-size:12.5px;color:var(--mute)}
   footer .glass{display:inline-block;padding:16px 26px}
 
@@ -172,7 +182,7 @@
       <div class="card"><h3>Gentle country</h3><p>No crocodiles, no desert, no extremes: mild winters and warm summers, rain through the year.</p></div>
       <div class="card"><h3>The farm</h3><p>The herd, orchards and kitchen gardens that feed the village.</p></div>
       <div class="card"><h3>Off the grid</h3><p>Sun for power and rain for water. Living lightly is a daily practice.</p></div>
-      <div class="card"><h3>How we build</h3><p>Simple sheds first, then clay and natural houses, built by hand and together.</p></div>
+      <div class="card"><h3>How we build</h3><p>Simple cabins first, then clay and natural houses, built by hand and together.</p></div>
     </div>
   </div>
 </section>
@@ -227,10 +237,18 @@
 </section>
 
 <section id="stay">
-  <div class="panel narrow glass">
+  <div class="panel glass">
     <p class="kicker">5 · Study &amp; Stay</p>
     <h2>Come without moving in</h2>
-    <p>Retreats and courses with visiting teachers, run with the Eco-Yoga Institute. Volunteers and work-exchange guests who join the daily rhythm and the seva for a season.</p>
+    <p>Retreats and courses with visiting teachers, taught by the <a href="https://ecology.yoga/community-hub/groups/eco-yoga-institute/" style="color:var(--gold)">Eco-Yoga Institute</a> in five sciences, <b style="color:var(--gold);font-weight:400">with mindfulness at the core</b>.</p>
+    <div class="sci">
+      <div class="med core"><i style="--c:#c9a24a"></i><b>Yoga Mind</b><span>Science</span></div>
+      <div class="med"><i style="--c:#b8bcc2"></i><b>Hatha Yoga</b><span>Science</span></div>
+      <div class="med"><i style="--c:#9ea3a8"></i><b>Detox</b><span>Science</span></div>
+      <div class="med"><i style="--c:#c98a5e"></i><b>Recovery</b><span>Science</span></div>
+      <div class="med"><i style="--c:#9a9150"></i><b>Eco</b><span>Science</span></div>
+    </div>
+    <p style="margin-top:22px">Volunteers and work-exchange guests join the daily rhythm and the seva for a season.</p>
     <p class="mute">The first season is planned for 2027.</p>
   </div>
 </section>
